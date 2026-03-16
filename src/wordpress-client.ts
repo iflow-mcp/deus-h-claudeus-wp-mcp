@@ -31,13 +31,7 @@ export class WordPressClient extends BaseApiClient {
       capabilities: {
         tools: toolCapabilities,
         resources: {
-          wordpress_site: {
-            list: true,
-            read: true,
-            templates: {
-              list: true
-            }
-          }
+          listChanged: true
         }
       }
     });

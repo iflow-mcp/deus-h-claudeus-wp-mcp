@@ -70,7 +70,7 @@ export function registerTools(server: Server, clients: Map<string, ClientMap>) {
     });
 
     server.setRequestHandler(ListResourceTemplatesRequestSchema, async (request) => {
-        const resourceId = request.params?.id;
+        const resourceId = request.params?._meta?.['io.modelcontextprotocol/related-task']?.taskId;
         if (!resourceId || typeof resourceId !== 'string') {
             console.error('No resource ID provided for templates');
             return { resourceTemplates: [] };
@@ -83,9 +83,9 @@ export function registerTools(server: Server, clients: Map<string, ClientMap>) {
     // TOOLS HANDLERS
     // ==========================================
 
-    server.setRequestHandler(ListToolsRequestSchema, async (request) => {
-        // Get the site from request params or use default
-        const site = (request.params?.site as string) || DEFAULT_SITE;
+    server.setRequestHandler(ListToolsRequestSchema, async () => {
+        // Get the default site
+        const site = DEFAULT_SITE;
         const client = clients.get(site);
 
         if (!client) {
@@ -116,7 +116,7 @@ export function registerTools(server: Server, clients: Map<string, ClientMap>) {
         const args = request.params.arguments;
 
         // Set default site if not provided
-        const site = args.site as string || DEFAULT_SITE;
+        const site = (args.site as string) || DEFAULT_SITE;
         args.site = site;
 
         // CRITICAL SECURITY CHECK: Check tool permissions BEFORE making any API calls
